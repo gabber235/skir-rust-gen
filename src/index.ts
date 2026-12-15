@@ -31,8 +31,14 @@ class RustCodeGenerator implements CodeGenerator<Config> {
 
   generateCode(input: CodeGenerator.Input<Config>): CodeGenerator.Output {
     const { recordMap, config } = input;
-    const keyedArrayContext = new KeyedArrayContext(input.modules);
-    const rustModuleSpecs = collectRustModuleSpecs(input.modules);
+    // The compiler passes the modules in the order it found their files, which
+    // can change from one run to the next. Sort them by path so that the
+    // generated code is always the same.
+    const modules = [...input.modules].sort((a, b) =>
+      a.path < b.path ? -1 : a.path > b.path ? 1 : 0,
+    );
+    const keyedArrayContext = new KeyedArrayContext(modules);
+    const rustModuleSpecs = collectRustModuleSpecs(modules);
     const outputFiles = rustModuleSpecs.map((moduleSpec) => ({
       path: moduleSpec.path,
       code: new RustSourceFileGenerator(

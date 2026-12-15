@@ -28,9 +28,10 @@
     "format:rust:check": "cd e2e-test && cargo fmt --check && cd ..",
     "format": "prettier --write \"**/*.ts\" && npm run format-skir && npm run format:rust",
     "format:check": "prettier --check \"**/*.ts\" && npm run format-skir:check && npm run format:rust:check",
-    "test": "npm run build && cd e2e-test && skir gen && cargo test && cd ..",
+    "test": "npm run build && npm run test:unit && cd e2e-test && skir gen && cargo test && cd ..",
     "lint": "eslint src/**/*.ts",
-    "lint:fix": "eslint src/**/*.ts --fix"
+    "lint:fix": "eslint src/**/*.ts --fix",
+    "test:unit": "node --import tsx ./node_modules/mocha/bin/mocha.js \"src/**/*.test.ts\""
   },
   "dependencies": {
     "skir-internal": "^0.2.22",
